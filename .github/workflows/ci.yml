@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets
+      - run: cargo run --release -- 42 1000 32 100 500 1 > run-a.csv
+      - run: cargo run --release -- 42 1000 32 100 500 1 > run-b.csv
+      - run: cmp run-a.csv run-b.csv
